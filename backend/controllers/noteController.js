@@ -5,9 +5,11 @@ exports.createNote = async (req, res) => {
   try {
     const { title, content } = req.body;
 
-    const newNote = await Note.create({ title, content });
+    const newNote = await Note.create({ title, content, user: req.user.id });
+    console.log(req.user);
     res.status(201).json(newNote);
   } catch (error) {
+    console.error(error);
     res.status(500).json({ message: "Server Error" });
   }
 };
@@ -15,7 +17,9 @@ exports.createNote = async (req, res) => {
 // Get all notes
 exports.getNotes = async (req, res) => {
   try {
-    const notes = await Note.find().sort({ createdAt: -1 });
+    const notes = await Note.find({ user: req.user.id }).sort({
+      createdAt: -1,
+    });
     res.status(200).json(notes);
   } catch (error) {
     res.status(500).json({ message: "Server Error" });

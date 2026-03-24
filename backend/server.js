@@ -4,6 +4,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const noteRouter = require("./routes/noteRoutes.js");
+const authRouter = require("./routes/authRoutes.js");
 
 const app = express();
 
@@ -11,7 +12,7 @@ app.use(
   cors({
     origin: "*",
     methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 app.use(express.json());
@@ -31,6 +32,7 @@ app.use((req, res, next) => {
 
 connectDB();
 
+app.use("/api/auth", authRouter);
 app.use("/api/notes", noteRouter);
 
 const PORT = process.env.PORT || 5000;

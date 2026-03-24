@@ -1,6 +1,8 @@
 const express = require("express");
 const router = express.Router();
 
+const authMiddleware = require("../middleware/authMiddleware.js");
+
 const {
   createNote,
   updateNote,
@@ -8,9 +10,9 @@ const {
   deleteNote,
 } = require("../controllers/noteController.js");
 
-router.post("/", createNote);
-router.get("/", getNotes);
-router.put("/:id", updateNote);
-router.delete("/:id", deleteNote);
+router.post("/", authMiddleware, createNote);
+router.get("/", authMiddleware, getNotes);
+router.put("/:id", authMiddleware, updateNote);
+router.delete("/:id", authMiddleware, deleteNote);
 
 module.exports = router;
