@@ -9,8 +9,11 @@ import {
 import NoteList from "./components/NoteList";
 import NoteForm from "./components/NoteForm";
 import EditNoteForm from "./components/EditNoteForm";
+import SignUp from "./components/SignUp";
+import SignIn from "./components/SignIn";
 
 function App() {
+  const [page, setPage] = useState("signup");
   const [notes, setNotes] = useState([]);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [selectedNote, setSelectedNote] = useState(null);
@@ -50,6 +53,24 @@ function App() {
   useEffect(() => {
     fetchNotes();
   }, []);
+
+  if (page === "signup") {
+    return (
+      <SignUp
+        onSwitchToSignIn={() => setPage("signin")}
+        onSignedUp={() => setPage("notes")}
+      />
+    );
+  }
+
+  if (page === "signin") {
+    return (
+      <SignIn
+        onSwitchToSignUp={() => setPage("signup")}
+        onSignedIn={() => setPage("notes")}
+      />
+    );
+  }
 
   return (
     <>
